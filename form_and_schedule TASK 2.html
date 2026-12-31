@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Registration &amp; Schedule</title>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
+    padding: 32px 16px;
+    line-height: 1.5;
+  }
+
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 28px;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+  }
+
+  .form-card {
+    max-width: 520px;
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  h2 {
+    font-size: 1.4rem;
+    color: #0f172a;
+    margin-bottom: 6px;
+  }
+
+  .subtitle {
+    font-size: 0.9rem;
+    color: #64748b;
+    margin-bottom: 20px;
+  }
+
+  .field {
+    margin-bottom: 16px;
+  }
+
+  label {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #334155;
+    margin-bottom: 6px;
+  }
+
+  input,
+  select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    color: #0f172a;
+    background: #f8fafc;
+    transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+  }
+
+  input:focus,
+  select:focus {
+    outline: none;
+    border-color: #2563eb;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+  }
+
+  input.invalid,
+  select.invalid {
+    border-color: #dc2626;
+    background: #fef2f2;
+  }
+
+  input.valid,
+  select.valid {
+    border-color: #16a34a;
+  }
+
+  .error {
+    display: none;
+    color: #dc2626;
+    font-size: 0.82rem;
+    margin-top: 5px;
+  }
+
+  .error.show {
+    display: block;
+  }
+
+  button {
+    width: 100%;
+    padding: 11px 16px;
+    background: #2563eb;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 6px;
+    transition: background 0.2s, transform 0.1s;
+  }
+
+  button:hover {
+    background: #1d4ed8;
+  }
+
+  button:active {
+    transform: scale(0.99);
+  }
+
+  .success-msg {
+    display: none;
+    margin-top: 16px;
+    padding: 12px 14px;
+    border-radius: 8px;
+    background: #dcfce7;
+    border: 1px solid #86efac;
+    color: #166534;
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-align: center;
+  }
+
+  .success-msg.show {
+    display: block;
+  }
+
+  /* Table Styling */
+  .table-wrap {
+    overflow-x: auto;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  thead {
+    background: #0f172a;
+    color: #ffffff;
+  }
+
+  th,
+  td {
+    border: 1px solid #e2e8f0;
+    padding: 12px 14px;
+    text-align: center;
+    font-size: 0.92rem;
+  }
+
+  thead th {
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    border-color: #1e293b;
+  }
+
+  tbody tr:nth-child(even) {
+    background: #f8fafc;
+  }
+
+  tbody tr:hover {
+    background: #eff6ff;
+  }
+
+  tbody th[scope="row"] {
+    background: #f1f5f9;
+    color: #0f172a;
+    font-weight: 700;
+    width: 90px;
+  }
+
+  .special {
+    background: #fef3c7;
+    color: #92400e;
+    font-weight: 600;
+  }
+
+  @media (max-width: 600px) {
+    body {
+      padding: 20px 12px;
+    }
+
+    .card {
+      padding: 20px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <section class="card form-card">
+    <h2>Student Registration</h2>
+    <p class="subtitle">Fill in all required details to register.</p>
+
+    <form id="regForm" action="#" method="post" novalidate>
+      <div class="field">
+        <label for="name">Full Name</label>
+        <input type="text" id="name" name="name" placeholder="Enter your full name" minlength="3" required>
+        <span class="error" id="nameErr">Name must be at least 3 characters (letters and spaces only).</span>
+      </div>
+
+      <div class="field">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" name="email" placeholder="you@example.com" required>
+        <span class="error" id="emailErr">Please enter a valid email address.</span>
+      </div>
+
+      <div class="field">
+        <label for="phone">Phone Number</label>
+        <input type="tel" id="phone" name="phone" pattern="[0-9]{10}" maxlength="10" placeholder="10-digit mobile number" required>
+        <span class="error" id="phoneErr">Phone number must be exactly 10 digits.</span>
+      </div>
+
+      <div class="field">
+        <label for="pwd">Password</label>
+        <input type="password" id="pwd" name="pwd" minlength="6" placeholder="Minimum 6 characters" required>
+        <span class="error" id="pwdErr">Password must be at least 6 characters long.</span>
+      </div>
+
+      <div class="field">
+        <label for="dept">Department</label>
+        <select id="dept" name="dept" required>
+          <option value="">-- Select Department --</option>
+          <option value="aids">AI &amp; DS</option>
+          <option value="cse">CSE</option>
+          <option value="ece">ECE</option>
+        </select>
+        <span class="error" id="deptErr">Please select a department.</span>
+      </div>
+
+      <button type="submit">Register</button>
+      <div class="success-msg" id="successMsg">Registration submitted successfully!</div>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2>Weekly Schedule</h2>
+    <p class="subtitle">Class timetable for Monday to Friday.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Day</th>
+            <th scope="col">9:00 - 10:30</th>
+            <th scope="col">10:30 - 12:00</th>
+            <th scope="col">1:00 - 2:30</th>
+            <th scope="col">2:30 - 4:00</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Mon</th>
+            <td>Python</td>
+            <td>Maths</td>
+            <td>ML Lab</td>
+            <td>Data Analysis</td>
+          </tr>
+          <tr>
+            <th scope="row">Tue</th>
+            <td>DSA</td>
+            <td>Python</td>
+            <td colspan="2" class="special">Project Work</td>
+          </tr>
+          <tr>
+            <th scope="row">Wed</th>
+            <td>ML</td>
+            <td>DBMS</td>
+            <td>DSA</td>
+            <td>Library</td>
+          </tr>
+          <tr>
+            <th scope="row">Thu</th>
+            <td colspan="2" class="special">AI Workshop</td>
+            <td>Maths</td>
+            <td>Python Lab</td>
+          </tr>
+          <tr>
+            <th scope="row">Fri</th>
+            <td>DBMS</td>
+            <td>ML</td>
+            <td>Sports</td>
+            <td>Mentoring</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</div>
+
+<script>
+  const form = document.getElementById("regForm");
+  const successMsg = document.getElementById("successMsg");
+
+  const rules = {
+    name: {
+      el: document.getElementById("name"),
+      err: document.getElementById("nameErr"),
+      check: (val) => /^[A-Za-z\s]{3,}$/.test(val.trim())
+    },
+    email: {
+      el: document.getElementById("email"),
+      err: document.getElementById("emailErr"),
+      check: (val) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val.trim())
+    },
+    phone: {
+      el: document.getElementById("phone"),
+      err: document.getElementById("phoneErr"),
+      check: (val) => /^[0-9]{10}$/.test(val.trim())
+    },
+    pwd: {
+      el: document.getElementById("pwd"),
+      err: document.getElementById("pwdErr"),
+      check: (val) => val.length >= 6
+    },
+    dept: {
+      el: document.getElementById("dept"),
+      err: document.getElementById("deptErr"),
+      check: (val) => val !== ""
+    }
+  };
+
+  function validateField(key) {
+    const field = rules[key];
+    const ok = field.check(field.el.value);
+    field.el.classList.toggle("invalid", !ok);
+    field.el.classList.toggle("valid", ok);
+    field.err.classList.toggle("show", !ok);
+    return ok;
+  }
+
+  Object.keys(rules).forEach((key) => {
+    const eventName = key === "dept" ? "change" : "input";
+    rules[key].el.addEventListener(eventName, () => {
+      validateField(key);
+      successMsg.classList.remove("show");
+    });
+  });
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const allValid = Object.keys(rules).map(validateField).every(Boolean);
+
+    if (allValid) {
+      successMsg.classList.add("show");
+      form.reset();
+      Object.keys(rules).forEach((key) => {
+        rules[key].el.classList.remove("valid", "invalid");
+        rules[key].err.classList.remove("show");
+      });
+    } else {
+      successMsg.classList.remove("show");
+    }
+  });
+</script>
+
+</body>
+</html>
